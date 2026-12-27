@@ -289,7 +289,7 @@ export default function App() {
             onClick={() => setExperience('engineering')}
           >
             <HardHat size={15} />
-            <span>Engineer &amp; Construction Docs</span>
+            <span>Technical Documentation</span>
           </button>
         </nav>
 
