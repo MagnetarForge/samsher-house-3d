@@ -415,12 +415,37 @@ export function createArchitecturalMaterials(variant = 'original') {
       roughness: 0.98
     })),
     pot: track(new THREE.MeshStandardMaterial({
-      color: isModern ? 0xb56b4e : 0xb06645,
-      roughness: 0.86
+      color: isModern ? 0x5c5852 : 0xb06645,
+      roughness: 0.78,
+      metalness: 0.04
     })),
     planterConcrete: track(new THREE.MeshStandardMaterial({
       color: 0x9b958c,
       roughness: 0.88
+    })),
+    neutralAccent: track(new THREE.MeshStandardMaterial({
+      color: 0xc8bfb0,
+      bumpMap: plasterBump,
+      bumpScale: 0.03,
+      roughness: 0.82,
+      metalness: 0.02
+    })),
+    warmTaupeAccent: track(new THREE.MeshStandardMaterial({
+      color: 0x9c9184,
+      bumpMap: plasterBump,
+      bumpScale: 0.03,
+      roughness: 0.86,
+      metalness: 0.02
+    })),
+    mirrorGlass: track(new THREE.MeshStandardMaterial({
+      color: 0xdce4e8,
+      roughness: 0.06,
+      metalness: 0.92
+    })),
+    steelSink: track(new THREE.MeshStandardMaterial({
+      color: 0xcfd4d9,
+      roughness: 0.25,
+      metalness: 0.82
     })),
     foliage: track(new THREE.MeshStandardMaterial({
       color: isModern ? 0x4b6b43 : 0x4f7540,
@@ -431,7 +456,7 @@ export function createArchitecturalMaterials(variant = 'original') {
       roughness: 0.8
     })),
     flower: track(new THREE.MeshStandardMaterial({
-      color: isModern ? 0xc47b62 : 0xc95273,
+      color: isModern ? 0xd9d2c5 : 0xc95273,
       roughness: 0.78
     })),
     foundationGrid: track(new THREE.MeshStandardMaterial({
@@ -464,12 +489,12 @@ export function createArchitecturalMaterials(variant = 'original') {
       metalness: 0.0
     })),
     fabricSage: track(new THREE.MeshStandardMaterial({
-      color: 0x6e8272,
+      color: 0x7d8a7e,
       roughness: 0.9,
       metalness: 0.0
     })),
     fabricTerracotta: track(new THREE.MeshStandardMaterial({
-      color: 0xb56b4e,
+      color: 0xa68972,
       roughness: 0.88,
       metalness: 0.0
     })),

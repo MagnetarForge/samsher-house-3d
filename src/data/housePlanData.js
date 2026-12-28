@@ -53,9 +53,9 @@ export const LEVELS = {
   parapetTop: 37.5,     // +37'-6"
   mumtyHeight: 8.0,     // 8'-0" headroom above terrace slab
   mumtyTop: 42.0,       // +42'-0" (max total height 42'-6" with coping ≈ 12.95 m)
-  extWallThick: 0.75,   // 9" nominal exterior masonry wall (assumed; base plan draws ~9.94")
-  extWallDrawnInches: 9.94,
-  intWallThick: 0.375,  // 4.5" nominal internal partition wall (assumed)
+  extWallThick: 10 / 12, // 10" requested exterior wall thickness (visualization assumption)
+  extWallDrawnInches: 10,
+  intWallThick: 5 / 12,  // 5" requested internal partition wall thickness (visualization assumption)
   balconyProj: 1.5,     // 1'-6" modest economical cantilever projection beyond y=0
   verandaRecess: 4.5,   // 4'-6" recess behind outer North wall line
   chajjaProj: 1.5       // 1'-6" rain sunshade overhang
@@ -347,31 +347,31 @@ export const FACADE_OPENINGS = {
  * Ground Floor Interior Walls (Plan Coordinates, feet) — Base Plan Rev. 01
  */
 export const GROUND_INTERIOR_WALLS = [
-  { id: 'IW-01', x1: 0.83, y1: 9.05, x2: 15.24, y2: 9.05, thick: 0.42, label: 'Staircase / Parents Bed partition' },
+  { id: 'IW-01', x1: 0.83, y1: 9.05, x2: 15.24, y2: 9.05, thick: 5 / 12, label: 'Staircase / Parents Bed partition' },
   // IW-02 is intentionally split to create a clear, door-free passage
   // from the veranda into the staircase lobby (3'-6" clear opening).
-  { id: 'IW-02A', x1: 15.45, y1: 0.84, x2: 15.45, y2: 3.25, thick: 0.42, label: 'Staircase / Veranda East wall — front return' },
-  { id: 'IW-02B', x1: 15.45, y1: 6.75, x2: 15.45, y2: 18.24, thick: 0.42, label: 'Staircase / Veranda East wall — rear return' },
-  { id: 'IW-03', x1: 15.67, y1: 4.70, x2: 17.83, y2: 4.70, thick: 0.42, label: 'Recessed Entry Wall (West wing)' },
-  { id: 'IW-04', x1: 23.83, y1: 4.70, x2: 25.99, y2: 4.70, thick: 0.42, label: 'Recessed Entry Wall (East wing)' },
-  { id: 'IW-05', x1: 26.20, y1: 0.84, x2: 26.20, y2: 13.99, thick: 0.42, label: 'Veranda / Guest Bedroom wall' },
-  { id: 'IW-06', x1: 15.67, y1: 18.03, x2: 17.83, y2: 18.03, thick: 0.42, label: 'Veranda / Dining Wall (West wing)' },
-  { id: 'IW-07', x1: 23.83, y1: 18.03, x2: 25.99, y2: 18.03, thick: 0.42, label: 'Veranda / Dining Wall (East wing)' },
-  { id: 'IW-08', x1: 30.08, y1: 13.03, x2: 37.16, y2: 13.03, thick: 0.42, label: 'Guest Toilet North wet wall' },
-  { id: 'IW-09', x1: 30.08, y1: 18.03, x2: 37.16, y2: 18.03, thick: 0.42, label: 'Guest Toilet South wet wall' },
-  { id: 'IW-10', x1: 30.28, y1: 15.75, x2: 30.28, y2: 18.03, thick: 0.42, label: 'Guest Toilet West wall (door gap)' },
-  { id: 'IW-11', x1: 0.83, y1: 20.21, x2: 4.33, y2: 20.21, thick: 0.42, label: 'Parents Bed / Toilet wall (West)' },
-  { id: 'IW-12', x1: 6.83, y1: 20.21, x2: 11.74, y2: 20.21, thick: 0.42, label: 'Parents Bed / Toilet wall (East)' },
-  { id: 'IW-13', x1: 0.83, y1: 25.12, x2: 10.04, y2: 25.12, thick: 0.42, label: 'Attached / Common Toilet divider' },
-  { id: 'IW-14', x1: 10.04, y1: 20.21, x2: 10.04, y2: 26.92, thick: 0.42, label: 'West Toilet block East wall' },
-  { id: 'IW-15', x1: 0.83, y1: 30.04, x2: 11.74, y2: 30.04, thick: 0.45, label: 'Mid divider — Bed-1 / Toilet' },
-  { id: 'IW-16', x1: 26.83, y1: 30.04, x2: 37.16, y2: 30.04, thick: 0.45, label: 'Mid divider — Living / Bed-2' },
-  { id: 'IW-17', x1: 11.53, y1: 34.46, x2: 13.75, y2: 34.46, thick: 0.42, label: 'Kitchen front wall (West)' },
-  { id: 'IW-18', x1: 16.75, y1: 34.46, x2: 26.41, y2: 34.46, thick: 0.42, label: 'Kitchen & Rear Toilet front wall' },
-  { id: 'IW-19', x1: 11.53, y1: 34.26, x2: 11.53, y2: 44.17, thick: 0.42, label: 'Bedroom-1 / Kitchen partition' },
-  { id: 'IW-20', x1: 21.29, y1: 34.67, x2: 21.29, y2: 44.17, thick: 0.42, label: 'Kitchen / Rear Toilet wet wall' },
-  { id: 'IW-21', x1: 26.20, y1: 34.46, x2: 26.20, y2: 38.17, thick: 0.42, label: 'Rear Toilet / Bed-2 wall (North)' },
-  { id: 'IW-22', x1: 26.20, y1: 40.67, x2: 26.20, y2: 44.17, thick: 0.42, label: 'Rear Toilet / Bed-2 wall (South)' },
+  { id: 'IW-02A', x1: 15.45, y1: 0.84, x2: 15.45, y2: 3.25, thick: 5 / 12, label: 'Staircase / Veranda East wall — front return' },
+  { id: 'IW-02B', x1: 15.45, y1: 6.75, x2: 15.45, y2: 18.24, thick: 5 / 12, label: 'Staircase / Veranda East wall — rear return' },
+  { id: 'IW-03', x1: 15.67, y1: 4.70, x2: 17.83, y2: 4.70, thick: 5 / 12, label: 'Recessed Entry Wall (West wing)' },
+  { id: 'IW-04', x1: 23.83, y1: 4.70, x2: 25.99, y2: 4.70, thick: 5 / 12, label: 'Recessed Entry Wall (East wing)' },
+  { id: 'IW-05', x1: 26.20, y1: 0.84, x2: 26.20, y2: 13.99, thick: 5 / 12, label: 'Veranda / Guest Bedroom wall' },
+  { id: 'IW-06', x1: 15.67, y1: 18.03, x2: 17.83, y2: 18.03, thick: 5 / 12, label: 'Veranda / Dining Wall (West wing)' },
+  { id: 'IW-07', x1: 23.83, y1: 18.03, x2: 25.99, y2: 18.03, thick: 5 / 12, label: 'Veranda / Dining Wall (East wing)' },
+  { id: 'IW-08', x1: 30.08, y1: 13.03, x2: 37.16, y2: 13.03, thick: 5 / 12, label: 'Guest Toilet North wet wall' },
+  { id: 'IW-09', x1: 30.08, y1: 18.03, x2: 37.16, y2: 18.03, thick: 5 / 12, label: 'Guest Toilet South wet wall' },
+  { id: 'IW-10', x1: 30.28, y1: 15.75, x2: 30.28, y2: 18.03, thick: 5 / 12, label: 'Guest Toilet West wall (door gap)' },
+  { id: 'IW-11', x1: 0.83, y1: 20.21, x2: 4.33, y2: 20.21, thick: 5 / 12, label: 'Parents Bed / Toilet wall (West)' },
+  { id: 'IW-12', x1: 6.83, y1: 20.21, x2: 11.74, y2: 20.21, thick: 5 / 12, label: 'Parents Bed / Toilet wall (East)' },
+  { id: 'IW-13', x1: 0.83, y1: 25.12, x2: 10.04, y2: 25.12, thick: 5 / 12, label: 'Attached / Common Toilet divider' },
+  { id: 'IW-14', x1: 10.04, y1: 20.21, x2: 10.04, y2: 26.92, thick: 5 / 12, label: 'West Toilet block East wall' },
+  { id: 'IW-15', x1: 0.83, y1: 30.04, x2: 11.74, y2: 30.04, thick: 5 / 12, label: 'Mid divider — Bed-1 / Toilet' },
+  { id: 'IW-16', x1: 26.83, y1: 30.04, x2: 37.16, y2: 30.04, thick: 5 / 12, label: 'Mid divider — Living / Bed-2' },
+  { id: 'IW-17', x1: 11.53, y1: 34.46, x2: 13.75, y2: 34.46, thick: 5 / 12, label: 'Kitchen front wall (West)' },
+  { id: 'IW-18', x1: 16.75, y1: 34.46, x2: 26.41, y2: 34.46, thick: 5 / 12, label: 'Kitchen & Rear Toilet front wall' },
+  { id: 'IW-19', x1: 11.53, y1: 34.26, x2: 11.53, y2: 44.17, thick: 5 / 12, label: 'Bedroom-1 / Kitchen partition' },
+  { id: 'IW-20', x1: 21.29, y1: 34.67, x2: 21.29, y2: 44.17, thick: 5 / 12, label: 'Kitchen / Rear Toilet wet wall' },
+  { id: 'IW-21', x1: 26.20, y1: 34.46, x2: 26.20, y2: 38.17, thick: 5 / 12, label: 'Rear Toilet / Bed-2 wall (North)' },
+  { id: 'IW-22', x1: 26.20, y1: 40.67, x2: 26.20, y2: 44.17, thick: 5 / 12, label: 'Rear Toilet / Bed-2 wall (South)' },
   { id: 'CTR-01', x1: 16.75, y1: 42.17, x2: 19.08, y2: 42.17, thick: 0.25, height: 2.8, isCounter: true, label: 'Kitchen counter ledge' }
 ];
 
@@ -667,7 +667,7 @@ export const UNVERIFIED_ITEMS = [
   'Column reinforcement, footing sizes/depths, concrete grades, and soil bearing capacity (requires geotechnical report & licensed structural engineer).',
   'Municipal setbacks, plot boundary wall offsets, permissible FSI / FAR, and maximum building height norms under local building bye-laws.',
   'First Floor & Second Floor interior room assignments (proposed preliminary layouts aligned vertically to the Ground Floor grid).',
-  'Exact nominal wall thicknesses (assumed 9" external / 4.5" internal vs ~9.94" graphic wall thickness drawn in the base plan) and East Guest Toilet wall detail.',
+  'Requested visualization wall thicknesses: 10" external / 5" internal. Confirm the East Guest Toilet wall detail and all masonry specifications with the architect/structural engineer.',
   'Overhead water tank capacity, septic tank / soak pit or municipal sewer tie-in, rainwater harvesting pit, and site drainage levels.',
   'Electrical load schedule, distribution board sizing, earthing pit locations, AC outdoor ledges, solar PV dead/wind loading, and roof waterproofing slope.'
 ];

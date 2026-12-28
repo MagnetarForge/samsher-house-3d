@@ -1508,11 +1508,11 @@ button {
 .eng-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .eng-table th, .eng-table td {
-  padding: 8px 9px;
+  padding: 7px 6px;
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
@@ -2056,6 +2056,7 @@ button {
   background: #fbfaf7;
   border: 1px solid rgba(255,255,255,.82);
   box-shadow: 0 12px 36px rgba(18, 25, 31, .18);
+  padding-bottom: 58px;
   display: flex;
   flex-direction: column;
   pointer-events: auto;

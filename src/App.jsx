@@ -26,7 +26,7 @@ import {
   Sofa,
   FileDown
 } from 'lucide-react';
-import SceneViewer from './components/SceneViewer.jsx';
+import SceneViewer, { getCameraPreset } from './components/SceneViewer.jsx';
 import ProjectInfoPanel from './components/ProjectInfoPanel.jsx';
 import EngineeringDashboard from './components/engineering/EngineeringDashboard.jsx';
 import { CAMERA_PRESETS, PROJECT_INFO } from './data/housePlanData.js';
@@ -44,6 +44,10 @@ const EXTERIOR_VIEWS = [
 ];
 
 const INTERIOR_VIEWS = [
+  'int-entrance',
+  'int-veranda',
+  'int-stair',
+  'int-top-gf',
   'int-living',
   'int-master',
   'int-kitchen',
@@ -105,7 +109,7 @@ export default function App() {
   }, []);
 
   const handleSelectView = (viewId) => {
-    const preset = CAMERA_PRESETS[viewId];
+    const preset = getCameraPreset(viewId);
     setExperience('client');
     setClientTab('3d');
     if (preset?.floors) {
@@ -145,6 +149,9 @@ export default function App() {
   const restoreAllFloors = () => {
     setFloorsVisible({ ground: true, first: true, second: true, roof: true });
     setExplodeAmount(0);
+    if (activeView.id.startsWith('int-')) {
+      setActiveView((prev) => ({ id: 'perspective', seq: prev.seq + 1 }));
+    }
     showToast('Complete building restored');
   };
 
@@ -183,7 +190,7 @@ export default function App() {
       showToast('Switched to 3D view — click Export again to save image');
       return;
     }
-    const presetLabel = CAMERA_PRESETS[activeView.id]?.label || 'Perspective View';
+    const presetLabel = getCameraPreset(activeView.id)?.label || 'Perspective View';
     try {
       const dataUrl = await viewerRef.current?.captureScreenshot(presetLabel, forceComparison);
       if (!dataUrl) throw new Error('Unable to capture image right now');
@@ -209,7 +216,7 @@ export default function App() {
       return;
     }
     reportWindow.document.write('<!doctype html><title>Preparing presentation…</title><p style="font:16px system-ui;padding:32px">Preparing your architectural presentation…</p>');
-    const presetLabel = CAMERA_PRESETS[activeView.id]?.label || 'Perspective View';
+    const presetLabel = getCameraPreset(activeView.id)?.label || 'Perspective View';
     try {
       const compareUrl = await viewerRef.current?.captureScreenshot(presetLabel, true);
       const currentUrl = await viewerRef.current?.captureScreenshot(presetLabel, false);
@@ -289,7 +296,7 @@ export default function App() {
             onClick={() => setExperience('engineering')}
           >
             <HardHat size={15} />
-            <span>Technical Documentation</span>
+            <span>Engineer &amp; Construction Docs</span>
           </button>
         </nav>
 
@@ -375,7 +382,7 @@ export default function App() {
                 </div>
                 <div className="view-grid">
                   {INTERIOR_VIEWS.map((id) => {
-                    const preset = CAMERA_PRESETS[id];
+                    const preset = getCameraPreset(id);
                     const isActive = activeView.id === id && clientTab === '3d';
                     return (
                       <button
@@ -524,6 +531,7 @@ export default function App() {
                 lightingMood={lightingMood}
                 designMode={designMode}
                 compareMode={compareMode}
+                isActive={experience === 'client' && clientTab === '3d'}
                 onReady={() => setLoading(false)}
               />
 
@@ -531,7 +539,7 @@ export default function App() {
               <div className="hud-top-bar">
                 <div className="hud-badge">
                   <span className="dot" />
-                  <strong>{CAMERA_PRESETS[activeView.id]?.label}</strong>
+                  <strong>{getCameraPreset(activeView.id)?.label}</strong>
                   {explodeAmount > 0 && <span className="tag">Exploded</span>}
                 </div>
 
@@ -572,7 +580,7 @@ export default function App() {
 
               <div className="hud-bottom-bar">
                 <span className="hud-legal">
-                  {PROJECT_INFO.name} · Architectural Concept Reference · Identical Geometry Across Both Designs
+                  {PROJECT_INFO.name} · 3D Model Refined per Architectural PDF · Original 2D Floor Plan Preserved
                 </span>
                 <div className="hud-jump-row">
                   <button type="button" className="hud-jump" onClick={() => setClientTab('concept')}>

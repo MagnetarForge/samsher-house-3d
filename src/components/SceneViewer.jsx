@@ -50,6 +50,71 @@ function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
 }
 
+/**
+ * 3D-only camera presets extending housePlanData.js CAMERA_PRESETS without
+ * altering the shared 2D floor plan source file.
+ */
+export const EXTRA_CAMERA_PRESETS = {
+  front: {
+    id: 'front',
+    label: 'Front View (North)',
+    short: 'Front (N)',
+    pos: [0, 21.5, 96],
+    target: [0, 20.5, 0],
+    up: [0, 1, 0],
+    fov: 36,
+    group: 'exterior'
+  },
+  'int-entrance': {
+    id: 'int-entrance',
+    label: 'Main Entrance View (Closed Stair Side)',
+    short: 'Main Entry',
+    pos: [2.8, 8.2, 34.0],
+    target: [-1.2, 6.8, 19.2],
+    up: [0, 1, 0],
+    fov: 48,
+    group: 'interior',
+    floors: { ground: true, first: true, second: true, roof: true }
+  },
+  'int-veranda': {
+    id: 'int-veranda',
+    label: 'Veranda to Staircase View',
+    short: 'Veranda',
+    pos: [5.4, 8.4, 10.6],
+    target: [-4.5, 6.8, 15.8],
+    up: [0, 1, 0],
+    fov: 56,
+    group: 'interior',
+    floors: { ground: true, first: false, second: false, roof: false }
+  },
+  'int-stair': {
+    id: 'int-stair',
+    label: 'Staircase Entrance & Lobby',
+    short: 'Stair Access',
+    pos: [0.6, 8.2, 15.7],
+    target: [-11.5, 6.6, 17.5],
+    up: [0, 1, 0],
+    fov: 58,
+    group: 'interior',
+    floors: { ground: true, first: false, second: false, roof: false }
+  },
+  'int-top-gf': {
+    id: 'int-top-gf',
+    label: 'Ground Floor Top-Down 3D',
+    short: 'GF Top View',
+    pos: [0, 68, 0.01],
+    target: [0, 3.5, 0],
+    up: [0, 0, -1],
+    fov: 44,
+    group: 'interior',
+    floors: { ground: true, first: false, second: false, roof: false }
+  }
+};
+
+export function getCameraPreset(presetId) {
+  return EXTRA_CAMERA_PRESETS[presetId] || CAMERA_PRESETS[presetId] || CAMERA_PRESETS.perspective;
+}
+
 function createSceneRig(moodKey, variant) {
   const m = LIGHTING_MOODS[moodKey] || LIGHTING_MOODS.morning;
   const scene = new THREE.Scene();
@@ -80,6 +145,13 @@ function createSceneRig(moodKey, variant) {
   const bottomBounce = new THREE.DirectionalLight(0xe6dfd3, 0.48);
   bottomBounce.position.set(0, -60, 15);
   scene.add(bottomBounce);
+
+  // Subtle ambient bounce lights inside veranda & stairwell for clean daytime interior readability
+  const stairFill = new THREE.PointLight(0xfff4e0, 18, 24, 1.5);
+  stairFill.position.set(-9.0, 9.5, 17.5);
+  const verandaFill = new THREE.PointLight(0xfff4e0, 16, 24, 1.5);
+  verandaFill.position.set(1.8, 10.2, 12.5);
+  scene.add(stairFill, verandaFill);
 
   // Warm dusk soffit & entrance sconce lights
   const duskPointLights = [];
@@ -143,6 +215,7 @@ const SceneViewer = forwardRef(function SceneViewer(
     lightingMood,
     designMode = 'modern',
     compareMode = 'none', // 'none' | 'side-by-side' (3D + 2D view)
+    isActive = true,
     onReady,
     onWebGLError
   },
@@ -152,8 +225,8 @@ const SceneViewer = forwardRef(function SceneViewer(
   const splitFracRef = useRef(0.5);
   const [splitFrac, setSplitFrac] = useState(0.5);
   const draggingSplitRef = useRef(false);
-  const propsRef = useRef({ designMode, compareMode });
-  propsRef.current = { designMode, compareMode };
+  const propsRef = useRef({ designMode, compareMode, isActive });
+  propsRef.current = { designMode, compareMode, isActive };
 
   const stateRef = useRef({
     renderer: null,
@@ -185,6 +258,18 @@ const SceneViewer = forwardRef(function SceneViewer(
       return;
     }
 
+    const handleContextLost = (e) => {
+      e.preventDefault();
+    };
+    const handleContextRestored = () => {
+      const cw = container.clientWidth || 800;
+      const ch = container.clientHeight || 600;
+      renderer.setSize(cw, ch);
+      stateRef.current.renderFrame?.();
+    };
+    renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, false);
+
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 600;
     renderer.setSize(w, h);
@@ -211,7 +296,7 @@ const SceneViewer = forwardRef(function SceneViewer(
     controls.dampingFactor = 0.065;
     controls.enablePan = true;
     controls.screenSpacePanning = true;
-    controls.minDistance = 16;
+    controls.minDistance = 3;
     controls.maxDistance = 260;
     controls.maxPolarAngle = Math.PI * 0.99;
     controls.target.copy(initTgt);
@@ -302,13 +387,16 @@ const SceneViewer = forwardRef(function SceneViewer(
       }
 
       controls.update();
-      renderFrame();
+      if (propsRef.current.isActive) {
+        renderFrame();
+      }
 
       if (!firstFrameDone) {
         firstFrameDone = true;
         onReady?.();
       }
     };
+    stateRef.current.renderFrame = renderFrame;
     frameId = requestAnimationFrame(animate);
 
     const handleResize = () => {
@@ -325,6 +413,8 @@ const SceneViewer = forwardRef(function SceneViewer(
     return () => {
       cancelAnimationFrame(frameId);
       ro.disconnect();
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
       controls.removeEventListener('start', cancelAnim);
       controls.dispose();
       rigModern.dispose();
@@ -336,7 +426,7 @@ const SceneViewer = forwardRef(function SceneViewer(
   const flyToPreset = (presetId, explodeOverride) => {
     const st = stateRef.current;
     if (!st.camera || !st.controls) return;
-    const p = CAMERA_PRESETS[presetId] || CAMERA_PRESETS.perspective;
+    const p = getCameraPreset(presetId);
     const expVal = typeof explodeOverride === 'number' ? explodeOverride : st.explodeTarget;
     const explodeLift = expVal * 1.5;
     const aspect = st.camera.aspect || 1.4;
@@ -472,6 +562,16 @@ const SceneViewer = forwardRef(function SceneViewer(
     if (activeView) flyToPreset(activeView.id || activeView);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeView]);
+
+  useEffect(() => {
+    if (!isActive || !stateRef.current.renderer || !containerRef.current) return;
+    const nw = containerRef.current.clientWidth || 800;
+    const nh = containerRef.current.clientHeight || 600;
+    if (nw >= 10 && nh >= 10) {
+      stateRef.current.renderer.setSize(nw, nh);
+      stateRef.current.renderFrame?.();
+    }
+  }, [isActive, compareMode]);
 
   useEffect(() => {
     const st = stateRef.current;

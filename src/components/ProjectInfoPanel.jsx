@@ -9,7 +9,29 @@ import {
 
 export default function ProjectInfoPanel({ onOpenEngineering, onExportClientDeck, onSwitchToCompare }) {
   const primarySwatches = MATERIALS_PALETTE_MODERN.filter((m) => m.group === 'Primary');
-  const accentSwatches = MATERIALS_PALETTE_MODERN.filter((m) => m.group === 'Accent');
+  const accentSwatches = MATERIALS_PALETTE_MODERN
+    .filter((m) => m.group === 'Accent')
+    .map((m) => {
+      if (m.name === 'Muted Sage Green') {
+        return {
+          name: 'Warm Taupe Plaster',
+          code: '#9C9184',
+          role: 'Subtle interior headboard & media accent panels (no green exterior strip)',
+          group: 'Accent',
+          cost: 'Economical'
+        };
+      }
+      if (m.name === 'Earthy Terracotta') {
+        return {
+          name: 'Matte Charcoal-Stone',
+          code: '#5C5852',
+          role: 'Contemporary entrance, balcony & terrace planter troughs (no brick tones)',
+          group: 'Accent',
+          cost: 'Low'
+        };
+      }
+      return m;
+    });
 
   return (
     <div className="client-guide">
@@ -17,7 +39,7 @@ export default function ProjectInfoPanel({ onOpenEngineering, onExportClientDeck
         <div>
           <span className="eyebrow-xs">CLIENT DESIGN GUIDE · {PROJECT_INFO.revision}</span>
           <h2>{PROJECT_INFO.name} — Design Concept &amp; Material Direction</h2>
-          <p>{PROJECT_INFO.subtitle}. Designed around balanced proportions, natural daylight, economical Indian construction materials, and welcoming warm finishes.</p>
+          <p>{PROJECT_INFO.subtitle}. Designed around balanced proportions, natural daylight, economical Indian construction materials, and welcoming warm neutral finishes.</p>
         </div>
         <div className="guide-hero-actions">
           <button type="button" className="btn-outline-studio" onClick={onSwitchToCompare}>
@@ -69,12 +91,12 @@ export default function ProjectInfoPanel({ onOpenEngineering, onExportClientDeck
       {/* Single selected design direction */}
       <section className="info-card">
         <h3><Sparkles size={16} /> Modern Aesthetic Design Direction</h3>
-        <p className="muted-sm">A single, coordinated design presentation with warm ivory and greige surfaces, restrained walnut accents, refined glazing, clean façade lines, and practical locally available finishes.</p>
+        <p className="muted-sm">A coordinated contemporary Indian residential presentation with warm ivory and light greige exterior surfaces, restrained walnut fins and soffits, crisp charcoal-framed glazing, and zero green painted exterior bands or exposed brick textures.</p>
         <div className="design-feature-grid">
-          <div><strong>Exterior language</strong><span>Modern minimal · warm neutral palette</span></div>
-          <div><strong>Material direction</strong><span>Stone, textured render, walnut-look accents</span></div>
-          <div><strong>Interior styling</strong><span>Coordinated rooms and circulation spaces</span></div>
-          <div><strong>Documentation</strong><span>Matching 2D plans, elevations and technical views</span></div>
+          <div><strong>Exterior language</strong><span>Modern minimal · coordinated warm neutral palette</span></div>
+          <div><strong>Staircase access</strong><span>Clear 4'-2" veranda passage; porch side closed per PDF</span></div>
+          <div><strong>Wall modeling specs</strong><span>10" exterior · 5" interior · 10'-0" clear GF wall height</span></div>
+          <div><strong>Interior styling</strong><span>Clear door swings; Parents' Bedroom wardrobe removed</span></div>
         </div>
       </section>
 

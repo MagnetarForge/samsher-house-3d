@@ -19,3 +19,12 @@
 - Source edits are complete.
 - A production build could not be run in this environment because `npm ci` did not finish and Vite was unavailable in the partial `node_modules` directory.
 - Run `npm ci` followed by `npm run build` in a normal Node environment before deployment, then test PNG/PDF in Chrome and Firefox at desktop and mobile sizes.
+
+
+## Client-requested updates (December 2026)
+- Updated exterior wall thickness to 10 inches (10/12 ft) in the shared house-plan dimensions used by the 3D model.
+- Updated standard interior partition wall thickness to 5 inches (5/12 ft), including the ground-floor interior wall geometry.
+- Updated Engineering & Construction Documentation wall schedules and BOQ wording to show 10-inch exterior / 5-inch interior walls as requested visualization assumptions.
+- Removed the wardrobe object from the Parents Bedroom interior scene.
+- Kept wardrobes in the other bedrooms unchanged.
+- These dimensions are visualization/documentation inputs only and require architect/structural engineer verification before construction.

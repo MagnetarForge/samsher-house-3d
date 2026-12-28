@@ -46,8 +46,8 @@ export const EXTERNAL_WALL_SPECS = [
     location: 'North (Front) — Staircase Bay (x: 0\' to 15\'-8")',
     lengthFt: 15.67,
     heightFt: clearWallHeight,
-    assumedThick: '9" (230 mm) assumed* · +3" projection',
-    basePlanNote: 'Drawn ~9.94" in base plan',
+    assumedThick: '10" (254 mm) requested* · +3" projection',
+    basePlanNote: 'Base plan approx. 9.94"; modeled at requested 10"',
     material: 'Burnt clay bricks / AAC blocks (Pending confirmation)',
     plaster: 'Ext: 18–20 mm double-coat · Int: 12–15 mm (Proposed)',
     intFinish: 'Acrylic putty + warm ivory emulsion',
@@ -60,8 +60,8 @@ export const EXTERNAL_WALL_SPECS = [
     location: 'North (Front) — Right Bay (x: 26\' to 38\')',
     lengthFt: 12.01,
     heightFt: clearWallHeight,
-    assumedThick: '9" (230 mm) assumed*',
-    basePlanNote: 'Drawn ~9.94" in base plan',
+    assumedThick: '10" (254 mm) requested*',
+    basePlanNote: 'Base plan approx. 9.94"; modeled at requested 10"',
     material: 'Burnt clay bricks / AAC blocks (Pending confirmation)',
     plaster: 'Ext: 18–20 mm · Int: 12–15 mm (Proposed)',
     intFinish: 'Putty + soft cream / sage accent wall paint',
@@ -74,8 +74,8 @@ export const EXTERNAL_WALL_SPECS = [
     location: 'South (Rear) — Full Width',
     lengthFt: 38.0,
     heightFt: clearWallHeight,
-    assumedThick: '9" (230 mm) assumed*',
-    basePlanNote: 'Drawn ~9.94" in base plan',
+    assumedThick: '10" (254 mm) requested*',
+    basePlanNote: 'Base plan approx. 9.94"; modeled at requested 10"',
     material: 'Burnt clay bricks / AAC blocks (Pending confirmation)',
     plaster: 'Ext: 18–20 mm · Int: 12–15 mm (Proposed)',
     intFinish: 'Putty + interior emulsion (ceramic tile in Kitchen/Toilet)',
@@ -88,8 +88,8 @@ export const EXTERNAL_WALL_SPECS = [
     location: 'West (Left) — Full Depth',
     lengthFt: 45.0,
     heightFt: clearWallHeight,
-    assumedThick: '9" (230 mm) assumed*',
-    basePlanNote: 'Drawn ~9.94" in base plan',
+    assumedThick: '10" (254 mm) requested*',
+    basePlanNote: 'Base plan approx. 9.94"; modeled at requested 10"',
     material: 'Burnt clay bricks / AAC blocks (Pending confirmation)',
     plaster: 'Ext: 18–20 mm · Int: 12–15 mm (Proposed)',
     intFinish: 'Putty + emulsion (ceramic wall tile up to 7\' in Toilets)',
@@ -102,8 +102,8 @@ export const EXTERNAL_WALL_SPECS = [
     location: 'East (Right) — Full Depth',
     lengthFt: 45.0,
     heightFt: clearWallHeight,
-    assumedThick: '9" (230 mm) assumed* (Guest Toilet niche verify)',
-    basePlanNote: 'Drawn thinner near Guest Toilet niche in base plan',
+    assumedThick: '10" (254 mm) requested* (Guest Toilet niche verify)',
+    basePlanNote: 'Niche geometry to be checked; modeled at requested 10" where applicable',
     material: 'Burnt clay bricks / AAC blocks (Pending confirmation)',
     plaster: 'Ext: 18–20 mm · Int: 12–15 mm (Proposed)',
     intFinish: 'Putty + emulsion (ceramic tile in Guest Toilet)',
@@ -128,22 +128,36 @@ export const EXTERNAL_WALL_SPECS = [
 ];
 
 export const INTERNAL_WALL_SPECS = GROUND_INTERIOR_WALLS.filter((w) => !w.isCounter).map((w) => {
-  const isH = Math.abs(w.y1 - w.y2) < 0.05;
-  const len = isH ? Math.abs(w.x2 - w.x1) : Math.abs(w.y2 - w.y1);
-  const isWet = /toilet|kitchen/i.test(w.label);
-  const isThickDivider = w.thick >= 0.45;
+  let y1 = w.y1;
+  let y2 = w.y2;
+  let location = w.label;
+  let status = STATUS.PROPOSED;
+  if (w.id === 'IW-02A') {
+    y1 = 0.84;
+    y2 = 4.70;
+    location = 'Staircase / Recess Porch wall — 3D closed per PDF (no porch-side stair entrance)';
+    status = STATUS.AVAILABLE;
+  } else if (w.id === 'IW-02B') {
+    y1 = 9.05;
+    y2 = 18.24;
+    location = 'Parents Bed / Veranda partition — 3D stub removed; open 4\'-1¾" veranda-to-stair passage';
+    status = STATUS.AVAILABLE;
+  }
+  const isH = Math.abs(y1 - y2) < 0.05;
+  const len = isH ? Math.abs(w.x2 - w.x1) : Math.abs(y2 - y1);
+  const isWet = /toilet|kitchen/i.test(location);
   return {
     id: w.id,
-    location: w.label,
+    location,
     orientation: isH ? 'Horizontal (E–W)' : 'Vertical (N–S)',
     lengthFt: Number(len.toFixed(2)),
     heightFt: clearWallHeight,
-    assumedThick: isThickDivider ? '~5"–9" check* (Divider wall)' : '4.5" (115 mm) assumed*',
+    assumedThick: '5" (127 mm) requested*',
     material: 'Half-brick masonry / AAC block partition (Pending confirmation)',
     plaster: '12 mm cement-sand plaster both faces (Proposed)',
-    intFinish: isWet ? 'Ceramic wall tile (dry/wet zones) + emulsion' : 'Acrylic putty + soft cream/sage emulsion',
+    intFinish: isWet ? 'Ceramic wall tile (dry/wet zones) + emulsion' : 'Acrylic putty + soft cream / warm neutral emulsion',
     waterproofing: isWet ? 'Required: 2-coat acrylic/polymer coating up to 7\'-0" height' : 'Not typically required',
-    status: isThickDivider ? STATUS.APPROVAL_REQUIRED : STATUS.PROPOSED
+    status
   };
 });
 
@@ -369,11 +383,12 @@ export const FRONT_ELEVATION_SPECS = [
   { label: 'Balcony Railing Specification', value: '3\'-3" (990 mm) height · toughened glass + charcoal MS posts + walnut cap', status: STATUS.APPROVAL_REQUIRED },
   { label: 'Staircase Feature Window (SW1)', value: '7\'-8" W × 5\'-6" H (sill +3\'-0", head +8\'-6" per floor)', status: STATUS.AVAILABLE },
   { label: 'Guest Bedroom Window (W1)', value: '5\'-0" W × 4\'-0" H (sill +3\'-0", lintel +7\'-0" per floor)', status: STATUS.AVAILABLE },
-  { label: 'Primary External Finishes', value: 'Warm ivory matte emulsion, light greige stair bay, sand beige stone piers', status: STATUS.PROPOSED },
-  { label: 'Decorative Accent Elements', value: 'Vertical WPC walnut fins (non-structural), sage recess band, terracotta planters', status: STATUS.PROPOSED },
+  { label: 'Primary External Finishes', value: 'Warm ivory matte emulsion, light greige stair bay, sand beige stone piers (no red brick / no exterior green strip)', status: STATUS.PROPOSED },
+  { label: 'Decorative Accent Elements', value: 'Vertical WPC walnut fins (non-structural), neutral stone/greige reveals, matte charcoal-stone planters', status: STATUS.PROPOSED },
   { label: 'Exterior Lighting Positions', value: '2 recessed soffit LEDs/bay + up/down warm wall sconces flanking piers & gate lamps', status: STATUS.PROPOSED },
   { label: 'Floor Level Datums', value: 'GL ±0\'-0" | Plinth +2\'-6" | FF +13\'-0" | SF +23\'-6" | Terrace +34\'-0"', status: STATUS.AVAILABLE },
-  { label: 'Parapet & Max Mumty Height', value: 'Parapet 3\'-6" (+37\'-6") | Mumty +42\'-0" (42\'-6" w/ coping ≈ 12.95 m)', status: STATUS.PROPOSED }
+  { label: 'Parapet & Max Mumty Height', value: 'Parapet 3\'-6" (+37\'-6", glass+charcoal front rail) | Mumty +42\'-0" (42\'-6" w/ coping ≈ 12.95 m)', status: STATUS.PROPOSED },
+  { label: 'Wall Dimensions (3D Model)', value: 'Exterior 10" (254 mm) · Interior 5" (127 mm) · GF clear wall height 10\'-0" (3,048 mm) — visualization input*', status: STATUS.PROPOSED }
 ];
 
 export const STAIRCASE_SPECS = {
@@ -384,19 +399,19 @@ export const STAIRCASE_SPECS = {
   risersPerFlight: 11,
   riserHeightIn: Number(((LEVELS.floorHeight * 12) / 22).toFixed(2)), // 5.73"
   riserHeightMm: Math.round((LEVELS.floorHeight * 304.8) / 22), // 146 mm
-  treadDepthIn: 10.08, // ~0.84 ft
-  treadDepthMm: 256,
-  flightWidthFt: 3.55,
-  midLandingWidthFt: 3.45,
-  midLandingDepthFt: 7.95,
+  treadDepthIn: 9.12, // 7.60 ft run / 10 treads
+  treadDepthMm: 232,
+  flightWidthFt: 3.56,
+  midLandingWidthFt: 3.50,
+  midLandingDepthFt: 8.0,
   midLandingElevFt: LEVELS.floorHeight / 2, // +5'-3" above floor FFL
   handrailHeightIn: 36, // 3'-0" proposed
-  direction: 'Dog-legged U-turn (Flight 1: East → West; Mid-landing West; Flight 2: West → East)',
-  headroomNote: 'Verify minimum 7\'-0" (2,135 mm) clear headroom under landing & upper slab during working drawing stage.',
+  direction: 'Dog-legged U-turn accessed from the Veranda / Lobby (4\'-1¾" clear door-free opening on East side, y=4\'-8½" to 8\'-10"). Flight 1: East → West; Mid-landing West; Flight 2: West → East to solid top landing slab (x=11\'-11" to 15\'-5"). Main entrance / recess porch side is CLOSED with a solid wall.',
+  headroomNote: 'Full 10\'-0" ceiling height above East entry lobby (x=11\'-11" to 15\'-5"). Verify minimum 7\'-0" (2,135 mm) clear headroom under landing & Flight 2 waist slab during working drawing stage.',
   structuralWarning: 'Waist slab thickness, landing beam size, concrete grade, and reinforcement steel are NOT calculated here — requires licensed structural engineer design.',
   materials: [
-    'Treads & Risers: Polished Sadarahalli / Kota / Matte Granite (20 mm) with anti-skid nosing grooves (Proposed)',
-    'Handrail: Slim MS powder-coated charcoal balusters (3\'-0" ht) with natural walnut top rail cap (Proposed)',
+    'Treads & Risers: Polished Sadarahalli / Kota / Matte Granite (20 mm) with walnut nosing trim (Proposed)',
+    'Handrail: Slim MS powder-coated charcoal balusters (3\'-0" ht) with natural walnut top rail cap & upper-well safety rail (Proposed)',
     'Underside Soffit: Smooth cement plaster + soft cream emulsion (Proposed)',
     'Lighting: Low-level recessed LED step markers at mid-landing and flight starts (Proposed)'
   ]
@@ -473,7 +488,7 @@ export const MATERIAL_SCHEDULE = [
   { name: 'Floor Tiles', application: 'Living, dining, bedrooms, lobby', spec: 'Double-charge / matte vitrified tiles (600×600 or 800×800 mm, sand beige)', unit: 'Sq.ft', qty: 'Approx. ~4,500–4,800 sq.ft. gross G+2* (verify wastage)', alt: 'Ceramic matte tiles in secondary bedrooms', status: STATUS.PROPOSED },
   { name: 'Wall Tiles', application: 'Bathrooms (up to 7\' ht) & kitchen dado', spec: 'Ceramic matte/satin wall tiles (300×600 mm, warm greige/cream)', unit: 'Sq.ft', qty: 'Pending room elevation take-off', alt: 'Standard 300×450 mm ceramic tiles', status: STATUS.PROPOSED },
   { name: 'Exterior Paint', application: 'All exterior facades, parapet, mumty', spec: 'Weather-proof silicone/elastomeric matte emulsion (Warm Ivory, Light Greige)', unit: 'Litre / Sq.ft', qty: 'Pending net exterior area take-off', alt: 'Standard acrylic exterior emulsion w/ 2 primer coats', status: STATUS.PROPOSED },
-  { name: 'Interior Paint', application: 'Internal walls & ceilings', spec: 'Acrylic putty + low-VOC matte emulsion (Soft Cream, Muted Sage accents)', unit: 'Litre / Sq.ft', qty: 'Pending net interior area take-off', alt: 'Washable distemper in utility / store areas', status: STATUS.PROPOSED },
+  { name: 'Interior Paint', application: 'Internal walls & ceilings', spec: 'Acrylic putty + low-VOC matte emulsion (Soft Cream, Warm Taupe accents)', unit: 'Litre / Sq.ft', qty: 'Pending net interior area take-off', alt: 'Washable distemper in utility / store areas', status: STATUS.PROPOSED },
   { name: 'Doors & Frames', application: 'Main entry, rooms, toilets, mumty', spec: 'Teak main door; laminated flush room doors; WPC/FRP wet-area doors', unit: 'Nos.', qty: 'See Door Schedule (G+2)', alt: 'Engineered wood main door + standard skin doors', status: STATUS.PROPOSED },
   { name: 'Windows & Ventilators', application: 'All exterior facades', spec: 'Powder-coated charcoal aluminium sliding frames + frosted vent louvers', unit: 'Sq.ft / Nos.', qty: 'See Window & Vent Schedule (G+2)', alt: 'Standard 2-track powder-coated aluminium vs UPVC', status: STATUS.PROPOSED },
   { name: 'Glass', application: 'Windows, balcony doors, stairwell, railings', spec: 'Clear float glass (windows), frosted (vents/stair bottom), toughened (balcony)', unit: 'Sq.ft', qty: 'Pending vendor glazing sheet', alt: 'MS grilled standard float glass in non-railing openings', status: STATUS.APPROVAL_REQUIRED },
@@ -509,7 +524,7 @@ export const INITIAL_BOQ_ITEMS = [
   { id: 'BOQ-02', category: 'Foundation', desc: 'PCC bed & RCC footings (pending structural & soil report)', qty: '', unit: 'cu.m', rate: '', status: STATUS.APPROVAL_REQUIRED },
   { id: 'BOQ-03', category: 'Concrete', desc: 'RCC work — plinth beams, columns, beams, slabs, stair waist', qty: '', unit: 'cu.m', rate: '', status: STATUS.APPROVAL_REQUIRED },
   { id: 'BOQ-04', category: 'Steel', desc: 'TMT reinforcement steel incl. cutting, bending & binding (per BBS)', qty: '', unit: 'kg', rate: '', status: STATUS.APPROVAL_REQUIRED },
-  { id: 'BOQ-05', category: 'Brickwork', desc: 'External (9" nominal*) & internal (4.5" nominal*) masonry', qty: '', unit: 'cu.m', rate: '', status: STATUS.PROPOSED },
+  { id: 'BOQ-05', category: 'Brickwork', desc: 'External (10" requested*) & internal (5" requested*) masonry', qty: '', unit: 'cu.m', rate: '', status: STATUS.PROPOSED },
   { id: 'BOQ-06', category: 'Plaster', desc: 'Internal (12 mm) & external (18–20 mm 2-coat) cement plaster', qty: '', unit: 'sq.ft', rate: '', status: STATUS.PROPOSED },
   { id: 'BOQ-07', category: 'Flooring', desc: 'Vitrified / matte tile flooring (gross G+2 ≈ 5,024 sq.ft. plinth ref.; deduct walls*)', qty: '', unit: 'sq.ft', rate: '', status: STATUS.PROPOSED },
   { id: 'BOQ-08', category: 'Tiles', desc: 'Bathroom wall tiles (up to 7\' ht) & kitchen dado tiles', qty: '', unit: 'sq.ft', rate: '', status: STATUS.PROPOSED },

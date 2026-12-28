@@ -40,7 +40,7 @@ export function WallSpecsView() {
       <div className="eng-notice warn">
         <AlertTriangle size={16} />
         <div>
-          <strong>Thickness Verification Notice:</strong> Nominal 9" (230 mm) external walls and 4.5" (115 mm) internal partition walls shown below are <strong>preliminary assumptions</strong> (the base drawing illustrates ~9.94" exterior graphic wall lines and a thinner East Guest Toilet niche). Do not treat these as final construction instructions until confirmed by the architect and structural engineer.
+          <strong>Thickness &amp; 3D Revision Notice:</strong> Requested <strong>10" (254 mm) external walls</strong>, <strong>5" (127 mm) internal partition walls</strong>, and <strong>10'-0" (3,048 mm) clear wall height</strong> shown below are <strong>initial visualization specifications</strong> requiring architect and structural engineer confirmation prior to construction. In the revised 3D model, <strong>IW-02A</strong> closes the main-entrance porch side of the staircase and <strong>IW-02B</strong> removes the obstructing veranda partition stub (consistent on GF/FF/SF), while the original 2D floor plan (A-101) remains untouched.
         </div>
       </div>
 
@@ -365,6 +365,12 @@ export function StaircaseTechView() {
             <line x1="320" y1="0" x2="332" y2="0" stroke="#333" strokeWidth="1" />
             <line x1="320" y1="176" x2="332" y2="176" stroke="#333" strokeWidth="1" />
             <text x="342" y="88" textAnchor="middle" fontSize="9" fontWeight="600" fontFamily="IBM Plex Mono, monospace" transform="rotate(90 342 88)">8'-0" (2,438 mm)</text>
+            {/* Clear East-side open passage from Veranda / Lobby (y=4'-8.5" to 8'-10") */}
+            <rect x="303" y="100" width="10" height="70" fill="#FCFBF8" stroke="none" />
+            <rect x="190" y="-22" width="118" height="16" rx="3" fill="#F2EFE8" stroke="#9C9589" strokeWidth="0.7" />
+            <text x="249" y="-11" textAnchor="middle" fontSize="6.4" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#4E4A44">CLOSED WALL (PORCH SIDE)</text>
+            <rect x="184" y="220" width="124" height="16" rx="3" fill="#E8F0EA" stroke="#5C7160" strokeWidth="0.8" />
+            <text x="246" y="231" textAnchor="middle" fontSize="6.4" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#3B5C47">← OPEN: VERANDA (4'-2")</text>
           </g>
 
           <line x1="440" y1="30" x2="440" y2="330" stroke="#D5CFC4" strokeWidth="1.2" strokeDasharray="4 4" />
